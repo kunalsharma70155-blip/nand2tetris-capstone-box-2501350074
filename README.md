@@ -19,8 +19,6 @@ capstone/
          Add.asm Max.asm Rect.asm (+ .hack)         (assembler tests)
          DupLabel.asm BadLine.asm                   (extra-feature tests)
   tests/ verify.py  hack_emulator.py                (self-test)
-         make_screenshots.py                        (regenerates screenshots/)
-  screenshots/ 01..06 .png                          (outputs: tests, assembler, box)
 REPORT.md                                           (report outline for ZOSIMA)
 push.ps1                                            (creates GitHub repo + pushes)
 ```
@@ -52,16 +50,5 @@ click a key in the keyboard area -> black box appears (row 74, 48x20 px); releas
 
 ## Self-test
 ```
-python capstone/tests/verify.py
+python tests/verify.py
 ```
-
-## Screenshots (capstone/screenshots/)
-| File | Shows |
-|---|---|
-| 01_self_tests.png | all assembler + Box tests passing |
-| 02_assembler_output.png | assembler run on Add/Max/Rect/Box and the start of Box.hack |
-| 03_extra_feature_duplicate_label.png | K mod 3 = 2 duplicate-label warning + bad-line error |
-| 04/05/06_box_*.png | Box with no key / key pressed / key released |
-
-These come from my Python emulator, not the nand2tetris tools. For the report, take
-the real screenshots of the official Hardware Simulator tests (Part A) and the CPU Emulator box (Part C).

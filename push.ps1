@@ -14,17 +14,14 @@ Set-Location $PSScriptRoot
 
 # 1. self-test (python or py launcher)
 $py = if (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { "py" }
-& $py capstone\tests\verify.py
+& $py tests\verify.py
 if ($LASTEXITCODE -ne 0) { throw "Self-tests failed - not pushing." }
 
 # 2. check tools
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "git is not installed." }
 if (-not (Get-Command gh  -ErrorAction SilentlyContinue)) { throw "GitHub CLI not installed: winget install GitHub.cli" }
-$ErrorActionPreference = "Continue"
-gh auth status *> $null
-$loggedIn = ($LASTEXITCODE -eq 0)
-$ErrorActionPreference = "Stop"
-if (-not $loggedIn) { gh auth login }
+gh auth status 2>$null
+if ($LASTEXITCODE -ne 0) { gh auth login }
 
 # 3. local repo
 if (-not (Test-Path .git)) { git init -b main }

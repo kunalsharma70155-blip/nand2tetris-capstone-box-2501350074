@@ -22,7 +22,3 @@ Logic: read KBD -> color = -1 (key) or 0 (no key) -> write 3 words x 20 rows, ro
 (Write 1 paragraph, e.g.: In Memory.hdl, writing to address 24576 (keyboard) also wrote
 to Screen[0] because I only checked address[14]. I fixed it by enabling the screen only when
 address[13] = 0.  / or your own real mistake from testing.)
-
----
-Extra evidence in the repo: `capstone/screenshots/` (self-tests, assembler output,
-duplicate-label warning, box with key pressed / released).
